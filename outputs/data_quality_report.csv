@@ -1,0 +1,2 @@
+original_rows,clean_rows,rows_removed,missing_values_after_cleaning,duplicate_customer_ids_after_cleaning
+200,200,0,0,0

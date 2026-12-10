@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall Customer Segmentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Who shops at the mall?</h1>
+      <p class="lede">200 customers grouped by K-Means on age, annual income and spending score.</p>
+    </div>
+    <div class="status" id="status">Connecting to backend…</div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <main class="hero">
+    <section class="panel map">
+      <div class="panel-head">
+        <h2>Income vs spending</h2>
+        <label>Gender
+          <select id="genderFilter">
+            <option value="">All</option><option>Female</option><option>Male</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-box tall"><canvas id="scatter"></canvas></div>
+    </section>
+
+    <aside class="panel predict">
+      <h2>Find a customer’s segment</h2>
+      <form id="predictForm" novalidate>
+        <label>Age <input type="number" id="age" min="10" max="100" value="30" required></label>
+        <label>Annual income (k$) <input type="number" id="income" min="0" value="60" required></label>
+        <label>Spending score (1–100) <input type="range" id="spending" min="1" max="100" value="70">
+          <output id="spendingOut">70</output></label>
+        <button type="submit">Predict segment</button>
+      </form>
+      <div id="result" class="result" aria-live="polite">Enter a customer’s details to see which group they belong to. The point appears on the chart as a star.</div>
+    </aside>
+  </main>
+
+  <section class="panel">
+    <h2>Segment profiles</h2>
+    <div class="profiles" id="profiles"></div>
+  </section>
+
+  <section class="grid2">
+    <section class="panel">
+      <h2>Choosing k: silhouette score</h2>
+      <div class="chart-box"><canvas id="evalChart"></canvas></div>
+    </section>
+    <section class="panel">
+      <h2>Customers per segment</h2>
+      <div class="chart-box"><canvas id="sizeChart"></canvas></div>
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Customer list</h2>
+      <label>Segment <select id="clusterFilter"><option value="">All</option></select></label>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Gender</th><th>Age</th><th>Income (k$)</th><th>Spending</th><th>Segment</th></tr></thead>
+      <tbody id="customerRows"></tbody>
+    </table></div>
+  </section>
+
+  <footer>Flask + scikit-learn backend · Chart.js frontend</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
